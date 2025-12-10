@@ -1,0 +1,35 @@
+export const doctors = [
+  {
+    id: '1',
+    name: 'Иван Иванов',
+    specialty: 'Терапевт',
+    experience: 10,
+    rating: 4.5,
+    reviews: [
+      { id: 'r1', userId: 'u_demo', userEmail: 'demo@example.com', rating: 5, comment: 'Очень хороший врач!', date: '2025-11-01' },
+      { id: 'r2', userId: 'u_demo2', userEmail: 'user2@example.com', rating: 4, comment: 'Вежлив и профессионален', date: '2025-10-20' },
+    ],
+    avatar: require('../assets/placeholder-avatar.png'),
+    description: 'Профессиональный терапевт с 10-летним опытом работы.',
+  },
+  {
+    id: '2',
+    name: 'Мария Петрова',
+    specialty: 'Кардиолог',
+    experience: 8,
+    rating: 4.8,
+    reviews: [],
+    avatar: require('../assets/placeholder-avatar.png'),
+    description: 'Кардиолог с опытом работы в ведущих клиниках.',
+  },
+  {
+    id: '3',
+    name: 'Андрей Соколов',
+    specialty: 'Дерматолог',
+    experience: 5,
+    rating: 4.2,
+    reviews: [],
+    avatar: require('../assets/placeholder-avatar.png'),
+    description: 'Специалист по заболеваниям кожи и косметическим процедурам.',
+  },
+];

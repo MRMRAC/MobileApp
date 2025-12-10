@@ -1,21 +1,55 @@
-import { StatusBar } from 'expo-status-bar';
+// import React from 'react';
+// import { AuthProvider, useAuth } from './src/auth/AuthContext';
+// import AuthScreens from './src/screens/AuthScreens';
+// import MainApp from './src/screens/MainApp';
+// import { View, ActivityIndicator } from 'react-native';
+
+// function Root() {
+//   const { loading, currentUser } = useAuth();
+//   if (loading) {
+//     return (
+//       <View style={{flex:1, alignItems:'center', justifyContent:'center'}}>
+//         <ActivityIndicator size="large" />
+//       </View>
+//     );
+//   }
+//   return currentUser ? <MainApp /> : <AuthScreens />;
+// }
+
+// export default function App() {
+//   return (
+//     <AuthProvider>
+//       <Root />
+//     </AuthProvider>
+//   );
+// }
+
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { AuthProvider } from './src/auth/AuthContext';
+import { ReviewsProvider } from './src/data/ReviewContext';
+import AuthScreens from './src/screens/AuthScreens';
+import MainApp from './src/screens/MainApp';
+import { View, ActivityIndicator } from 'react-native';
+import { useAuth } from './src/auth/AuthContext';
+
+function Root() {
+  const { loading, currentUser } = useAuth();
+  if (loading) {
+    return (
+      <View style={{flex:1, alignItems:'center', justifyContent:'center'}}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  }
+  return currentUser ? <MainApp /> : <AuthScreens />;
+}
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AuthProvider>
+      <ReviewsProvider>
+        <Root />
+      </ReviewsProvider>
+    </AuthProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
