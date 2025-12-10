@@ -14,7 +14,7 @@ const RegisterScreen = ({ onLogin }) => {
     if (password !== confirmPassword) { alert('Пароли не совпадают'); return; }
     const res = await register(email.trim(), password);
     if (!res.ok) alert(res.message || 'Ошибка регистрации');
-    // при успешной регистрации Root переключит на MainApp
+    
   };
 
   return (

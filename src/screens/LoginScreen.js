@@ -11,7 +11,7 @@ const LoginScreen = ({ onRegister }) => {
   const doLogin = async () => {
     const res = await login(email.trim(), password);
     if (!res.ok) alert(res.message || 'Ошибка входа');
-    // при успешном входе Root автоматически переключит на MainApp
+ 
   };
 
   return (
